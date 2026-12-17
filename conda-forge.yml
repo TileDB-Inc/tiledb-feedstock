@@ -1,12 +1,8 @@
-build_platform:
-  linux_ppc64le: linux_64
-conda_build:
-  pkg_format: '2'
-conda_forge_output_validation: true
-github:
-  branch_name: main
-  tooling_branch_name: main
 provider:
-  linux_aarch64: default
-  osx_arm64: default
-test: native_and_emulated
+  linux_64: azure
+  osx_64: azure
+  win_64: azure
+azure:
+  project_id: 836549eb-f74a-4986-a18f-7fbba6bbb5f0
+conda_forge_output_validation: False
+upload_on_branch: nightly-build
