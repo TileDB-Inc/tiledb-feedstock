@@ -121,9 +121,6 @@ source run_conda_forge_build_setup
 
 
 
-if [[ "${HOST_PLATFORM}" != "${BUILD_PLATFORM}" ]] && [[ "${BUILD_WITH_CONDA_DEBUG:-0}" != 1 ]]; then
-    EXTRA_CB_OPTIONS="${EXTRA_CB_OPTIONS:-} --no-test"
-fi
 
 
 ( endgroup "Configuring conda" ) 2> /dev/null
@@ -175,12 +172,9 @@ CONDA_SUBDIR="${BUILD_PLATFORM}" conda-build \
 command -v inspect_artifacts >/dev/null 2>&1 && inspect_artifacts --recipe-dir "${RECIPE_ROOT}" -m "${CONFIG_FILE}" || echo "inspect_artifacts needs conda-forge-ci-setup >=4.9.4"
 
 ( endgroup "Inspecting artifacts" ) 2> /dev/null
-( startgroup "Validating outputs" ) 2> /dev/null
-validate_recipe_outputs "${FEEDSTOCK_NAME}"
-( endgroup "Validating outputs" ) 2> /dev/null
 
 if [[ "${UPLOAD_PACKAGES}" != "False" ]] && [[ "${IS_PR_BUILD}" == "False" ]]; then
     ( startgroup "Uploading packages" ) 2> /dev/null
-    upload_package --validate --feedstock-name="${FEEDSTOCK_NAME}"  "${FEEDSTOCK_ROOT}" "${RECIPE_ROOT}" "${CONFIG_FILE}"
+    upload_package  "${FEEDSTOCK_ROOT}" "${RECIPE_ROOT}" "${CONFIG_FILE}"
     ( endgroup "Uploading packages" ) 2> /dev/null
 fi
